@@ -1,0 +1,140 @@
+{
+  "name": "vscode-decompressor",
+  "displayName": "⚡ Decompressor — Archive Extractor",
+  "description": "Instantly decompress ZIP, TAR, GZ, BZ2, XZ, 7Z, RAR and more — right from the VS Code Explorer with a single click.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-id",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "zip", "tar", "decompress", "extract", "archive", "gz", "bzip2", "7z", "rar"
+  ],
+  "activationEvents": [
+    "onCommand:decompressor.decompress",
+    "onCommand:decompressor.batchDecompress",
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "decompressor.decompress",
+        "title": "⚡ Extract Archive Here",
+        "category": "Decompressor",
+        "icon": {
+          "light": "./icons/decompress.svg",
+          "dark": "./icons/decompress.svg"
+        }
+      },
+      {
+        "command": "decompressor.batchDecompress",
+        "title": "📦 Batch Extract Archives…",
+        "category": "Decompressor",
+        "icon": {
+          "light": "./icons/decompress.svg",
+          "dark": "./icons/decompress.svg"
+        }
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceExtname == .zip || resourceExtname == .gz || resourceExtname == .bz2 || resourceExtname == .xz || resourceExtname == .7z || resourceExtname == .rar || resourceExtname == .tgz || resourceExtname == .tbz2",
+          "command": "decompressor.decompress",
+          "group": "7_modification@1"
+        },
+        {
+          "command": "decompressor.batchDecompress",
+          "group": "7_modification@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "when": "resourceExtname == .zip || resourceExtname == .gz || resourceExtname == .bz2",
+          "command": "decompressor.decompress",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "decompressor.decompress",
+          "when": "true"
+        },
+        {
+          "command": "decompressor.batchDecompress",
+          "when": "true"
+        }
+      ]
+    },
+    "iconThemes": [
+      {
+        "id": "decompressor-icons",
+        "label": "Decompressor File Icons",
+        "path": "./icons/decompressor-icon-theme.json"
+      }
+    ],
+    "configuration": {
+      "title": "Decompressor",
+      "properties": {
+        "decompressor.outputDirectory": {
+          "type": "string",
+          "default": "ask",
+          "enum": ["ask", "sameFolder", "subFolder"],
+          "enumDescriptions": [
+            "Ask every time where to extract",
+            "Extract to the same folder as the archive",
+            "Extract to a new subfolder named after the archive"
+          ],
+          "description": "Default output directory behavior when extracting archives."
+        },
+        "decompressor.showContentsPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show archive contents preview before extracting."
+        },
+        "decompressor.autoDetectOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Offer to extract archives when opened in the editor."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "decompressor.decompress",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "explorerViewletFocus"
+      },
+      {
+        "command": "decompressor.batchDecompress",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "explorerViewletFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "echo 'No compile step needed for pure JS'",
+    "lint": "eslint src",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-cli": "^0.0.4",
+    "@vscode/test-electron": "^2.3.8",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/attendance1978-wq/vscode-decompressor"
+  },
+  "license": "MIT"
+}
